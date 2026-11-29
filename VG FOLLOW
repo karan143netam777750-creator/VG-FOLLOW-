@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VG FOLLOW</title>
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family:Arial,sans-serif;
+}
+body{
+ background:#080817;
+ color:white;
+ min-height:100vh;
+}
+header{
+ padding:22px 18px;
+ background:linear-gradient(120deg,#171044,#34105d,#11152e);
+ border-bottom:1px solid #773cff;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.logo{
+ font-size:25px;
+ font-weight:900;
+ color:#c79cff;
+ text-shadow:0 0 15px #9c4dff;
+}
+.logo span{color:white}
+.profile{
+ width:38px;
+ height:38px;
+ border-radius:50%;
+ background:linear-gradient(45deg,#8d39ff,#ff38bc);
+ display:grid;
+ place-items:center;
+ font-size:20px;
+}
+.container{
+ padding:18px;
+ max-width:500px;
+ margin:auto;
+}
+.welcome{
+ margin:18px 0;
+}
+.welcome h2{
+ font-size:24px;
+}
+.welcome p{
+ color:#aaa;
+ margin-top:7px;
+}
+.balance{
+ background:linear-gradient(130deg,#4712a4,#a42a9c);
+ border-radius:18px;
+ padding:23px;
+ margin:20px 0;
+ box-shadow:0 0 25px #842cff55;
+}
+.balance small{color:#e2caff}
+.coins{
+ font-size:38px;
+ font-weight:bold;
+ margin:10px 0;
+}
+.stats{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.stat{
+ background:#17172b;
+ border:1px solid #343052;
+ padding:17px;
+ border-radius:14px;
+}
+.stat h3{
+ color:#c78cff;
+ font-size:23px;
+}
+.stat p{
+ color:#aaa;
+ font-size:12px;
+ margin-top:5px;
+}
+.section-title{
+ margin:27px 0 14px;
+ font-size:19px;
+}
+.task{
+ background:#17172b;
+ border:1px solid #343052;
+ border-radius:15px;
+ padding:16px;
+ margin-bottom:12px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+}
+.task h3{font-size:15px}
+.task p{
+ color:#aaa;
+ font-size:12px;
+ margin-top:6px;
+}
+button{
+ border:0;
+ padding:11px 17px;
+ border-radius:9px;
+ background:linear-gradient(120deg,#8d3cff,#d12bce);
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:disabled{
+ background:#555;
+}
+.nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ width:100%;
+ background:#111124;
+ border-top:1px solid #49316c;
+ display:flex;
+ justify-content:space-around;
+ padding:13px 5px;
+}
+.nav button{
+ background:transparent;
+ font-size:12px;
+ padding:8px;
+ color:#ccc;
+}
+.nav button.active{color:#c88cff}
+.page{display:none;padding-bottom:90px}
+.page.active{display:block}
+.notice{
+ color:#bca9d9;
+ font-size:12px;
+ line-height:1.6;
+ background:#17132b;
+ border:1px solid #4c3472;
+ padding:14px;
+ border-radius:12px;
+ margin-top:20px;
+}
+input{
+ width:100%;
+ padding:14px;
+ border:1px solid #554078;
+ background:#17172b;
+ color:white;
+ border-radius:10px;
+ margin:12px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">VG <span>FOLLOW</span></div>
+ <div class="profile">VG</div>
+</header>
+
+<div class="container">
+
+<!-- HOME -->
+<div class="page active" id="home">
+
+ <div class="welcome">
+  <h2>Welcome to VG FOLLOW</h2>
+  <p>Your Social Growth Dashboard</p>
+ </div>
+
+ <div class="balance">
+  <small>YOUR TOTAL COINS</small>
+  <div class="coins" id="coins">500</div>
+  <small>VG FOLLOW POINTS</small>
+ </div>
+
+ <div class="stats">
+  <div class="stat">
+   <h3 id="completed">0</h3>
+   <p>Completed Tasks</p>
+  </div>
+  <div class="stat">
+   <h3>Active</h3>
+   <p>Account Status</p>
+  </div>
+ </div>
+
+ <h3 class="section-title">Quick Actions</h3>
+
+ <div class="task">
+  <div>
+   <h3>Earn Coins</h3>
+   <p>Complete growth activities</p>
+  </div>
+  <button onclick="showPage('tasks')">Open</button>
+ </div>
+
+ <div class="task">
+  <div>
+   <h3>My Profile</h3>
+   <p>Manage your profile</p>
+  </div>
+  <button onclick="showPage('profile')">Open</button>
+ </div>
+
+ <div class="notice">
+  Welcome to VG FOLLOW! This is a demonstration website.
+  Never share your Instagram password or private login details.
+  Points shown here are demo points.
+ </div>
+
+</div>
+
+<!-- TASKS -->
+<div class="page" id="tasks">
+ <h2 class="section-title">Earn Coins</h2>
+
+ <div class="task">
+  <div>
+   <h3>Complete Your Profile</h3>
+   <p>Reward: 50 Coins</p>
+  </div>
+  <button onclick="completeTask(this,50)">Claim</button>
+ </div>
+
+ <div class="task">
+  <div>
+   <h3>Create a Content Plan</h3>
+   <p>Reward: 30 Coins</p>
+  </div>
+  <button onclick="completeTask(this,30)">Claim</button>
+ </div>
+
+ <div class="task">
+  <div>
+   <h3>Explore Hashtags</h3>
+   <p>Reward: 20 Coins</p>
+  </div>
+  <button onclick="completeTask(this,20)">Claim</button>
+ </div>
+
+ <div class="task">
+  <div>
+   <h3>Write a Bio</h3>
+   <p>Reward: 40 Coins</p>
+  </div>
+  <button onclick="completeTask(this,40)">Claim</button>
+ </div>
+</div>
+
+<!-- PROFILE -->
+<div class="page" id="profile">
+ <h2 class="section-title">My Profile</h2>
+
+ <div class="balance">
+  <h2>VG FOLLOW MEMBER</h2>
+  <p style="margin-top:12px">Demo Account</p>
+ </div>
+
+ <p>Username</p>
+ <input id="username" placeholder="Enter your username">
+
+ <button onclick="saveProfile()">Save Profile</button>
+
+ <div class="notice">
+  Your profile information stays in this browser.
+  This demo does not connect to Instagram.
+ </div>
+</div>
+
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+<div class="nav">
+ <button class="active" onclick="showPage('home',this)">⌂<br>Home</button>
+ <button onclick="showPage('tasks',this)">✦<br>Tasks</button>
+ <button onclick="showPage('profile',this)">♙<br>Profile</button>
+</div>
+
+<script>
+let coins=500;
+let completed=0;
+
+function showPage(page,btn){
+ document.querySelectorAll('.page').forEach(p=>{
+  p.classList.remove('active');
+ });
+ document.getElementById(page).classList.add('active');
+
+ document.querySelectorAll('.nav button').forEach(b=>{
+  b.classList.remove('active');
+ });
+ if(btn) btn.classList.add('active');
+ else document.querySelectorAll('.nav button')[0].classList.add('active');
+}
+
+function completeTask(btn,reward){
+ if(btn.disabled)return;
+
+ coins+=reward;
+ completed++;
+
+ document.getElementById('coins').innerText=coins;
+ document.getElementById('completed').innerText=completed;
+
+ btn.innerText='Completed';
+ btn.disabled=true;
+}
+
+function saveProfile(){
+ let name=document.getElementById('username').value.trim();
+ if(!name){
+  alert('Please enter your username');
+  return;
+ }
+ alert('Demo profile saved!');
+}
+</script>
+
+</body>
+</html>
